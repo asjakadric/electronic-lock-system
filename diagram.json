@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "author": "Abida Biogradlija",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 279, "left": 297, "attrs": {} },
+    { "type": "wokwi-membrane-keypad", "id": "keypad1", "top": -21.2, "left": -61.6, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 524.8,
+      "left": 322.4,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 343.6, "left": 700.8, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 88.8,
+      "left": 510.6,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 82.8,
+      "left": 320.6,
+      "attrs": { "color": "green" }
+    },
+    { "type": "wokwi-led", "id": "led2", "top": 82.8, "left": 445.4, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 187.2,
+      "left": 316.25,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 177.6,
+      "left": 441.05,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "lcd1:GND", "uno:GND.2", "black", [ "h0" ] ],
+    [ "lcd1:VCC", "uno:5V", "red", [ "h0" ] ],
+    [ "lcd1:SDA", "uno:A4", "green", [ "h0" ] ],
+    [ "lcd1:SCL", "uno:A5", "green", [ "h0" ] ],
+    [ "uno:GND.3", "servo1:GND", "black", [ "v0" ] ],
+    [ "uno:5V", "servo1:V+", "red", [ "v0" ] ],
+    [ "uno:10", "servo1:PWM", "green", [ "v0" ] ],
+    [ "uno:11", "bz1:1", "green", [ "v-28.8", "h77.4" ] ],
+    [ "uno:GND.1", "bz1:2", "black", [ "v-19.2", "h135.1" ] ],
+    [ "r1:1", "led1:A", "green", [ "h0" ] ],
+    [ "r1:2", "uno:12", "green", [ "h0" ] ],
+    [ "led1:C", "uno:GND.1", "green", [ "v115.2", "h76.9" ] ],
+    [ "led2:A", "r2:1", "green", [ "v0" ] ],
+    [ "r2:2", "uno:13", "green", [ "h0" ] ],
+    [ "led2:C", "uno:GND.1", "green", [ "h-47.6", "v163.2" ] ],
+    [ "keypad1:R1", "uno:2", "green", [ "v0" ] ],
+    [ "keypad1:R2", "uno:3", "green", [ "v19.2", "h437.2" ] ],
+    [ "keypad1:R3", "uno:4", "green", [ "v28.8", "h418.2" ] ],
+    [ "keypad1:R4", "uno:5", "green", [ "v38.4", "h399.2" ] ],
+    [ "keypad1:C1", "uno:6", "green", [ "v48", "h380.2" ] ],
+    [ "keypad1:C2", "uno:7", "green", [ "v57.6", "h361.2" ] ],
+    [ "keypad1:C3", "uno:8", "green", [ "v67.2", "h335.45" ] ],
+    [ "keypad1:C4", "uno:9", "green", [ "v76.8", "h315.7" ] ]
+  ],
+  "dependencies": {}
+}
